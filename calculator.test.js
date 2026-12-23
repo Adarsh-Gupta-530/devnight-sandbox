@@ -27,3 +27,21 @@ test("divide throws an error on division by zero", () => {
         message: "Cannot divide by zero",
     });
 });
+
+test("add throws TypeError on invalid input", () => {
+    assert.throws(() => add("2", 3), TypeError);
+    assert.throws(() => add(2, NaN), TypeError);
+    assert.throws(() => add(null, 3), TypeError);
+});
+
+test("subtract throws TypeError on invalid input", () => {
+    assert.throws(() => subtract(5, "3"), TypeError);
+});
+
+test("multiply throws TypeError on invalid input", () => {
+    assert.throws(() => multiply(undefined, 3), TypeError);
+});
+
+test("divide throws TypeError on invalid input", () => {
+    assert.throws(() => divide(10, {}), TypeError);
+});
