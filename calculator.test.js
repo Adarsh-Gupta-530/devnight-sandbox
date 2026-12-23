@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { add, subtract, multiply } = require("./calculator");
+const { add, subtract, multiply, divide } = require("./calculator");
 
 test("add returns the sum", () => {
     assert.equal(add(2, 3), 5);
@@ -16,4 +16,14 @@ test("multiply returns the product for 4 and 3", () => {
 
 test("multiply returns 0 for 5 and 0", () => {
     assert.equal(multiply(5, 0), 0);
+});
+
+test("divide returns the quotient for 10 and 2", () => {
+    assert.equal(divide(10, 2), 5);
+});
+
+test("divide throws an error on division by zero", () => {
+    assert.throws(() => divide(1, 0), {
+        message: "Cannot divide by zero",
+    });
 });
